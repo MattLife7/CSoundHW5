@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pitch Set Theory Composer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <section class="card">
+      <h1>Pitch Set Theory Composer</h1>
+      <p class="subtitle">
+        Generate a short composition by repeatedly applying pitch set transformations
+        to an input pitch class sequence.
+      </p>
+
+      <div class="top-layout">
+        <div class="controls">
+          <div class="field">
+            <label for="pitchInput">Pitch class sequence (0–11)</label>
+            <input id="pitchInput" type="text" value="0,2,4,5" />
+            <small>Example: 0,2,4,5</small>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="stepsInput">Number of transformation steps</label>
+              <input id="stepsInput" type="number" min="1" max="32" value="8" />
+            </div>
+
+            <div class="field">
+              <label for="tempoInput">Note Speed (ms)</label>
+              <input id="tempoInput" type="number" min="120" max="2000" value="350" />
+            </div>
+          </div>
+
+          <div class="buttons">
+            <button id="generateBtn">Generate Composition</button>
+            <button id="playBtn">Play</button>
+            <button id="stopBtn" class="secondary">Stop</button>
+          </div>
+        </div>
+
+        <div class="visual">
+          <div id="currentStepLabel" class="current-step-label">
+            Showing current pitch set
+          </div>
+          <canvas id="circle" width="300" height="300"></canvas>
+          <p class="visual-caption">Purple dots = pitch classes, arrows = order</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <button id="blogToggle" class="blog-toggle">Blog Post</button>
+    
+      <div id="blogPost" class="blog-post">
+        <h2>Building a Pitch Set Theory Composer</h2>
+      
+        <p>
+          For this lab, I built a browser-based composition tool that generates music from pitch set transformations. The user enters an initial pitch class sequence, and the system creates a longer composition by randomly applying transpose, inversion, and retrograde. The result can be played with WebAudio and visualized on a 12-tone pitch circle.
+        </p>
+      
+        <h3>How it works</h3>
+      
+        <p>
+          Each pitch is represented as a number from 0 to 11, wrapping modulo 12. Transposition shifts all pitches, inversion reflects them, and retrograde reverses their order. By repeatedly applying these operations, the system produces new material from the same starting idea.
+        </p>
+      
+        <p>
+          One insight I gained is that these transformations preserve relationships between pitches. Even when the numbers change, the output often keeps a similar musical character. This made me understand pitch set theory more as a method of developing ideas than generating random notes.
+        </p>
+      
+        <h3>Visualization</h3>
+      
+        <p>
+          To go beyond the basic requirements, I added an animated pitch circle. The 12 positions represent pitch classes, and each transformation step updates the visualization. Arrows show the order of the sequence, making operations like retrograde visually clear.
+        </p>
+      
+        <h3>Reflection</h3>
+      
+        <p>
+          This lab showed me that algorithmic composition does not require complex systems. A small set of rules can already generate a wide range of results, and the outcome depends as much on representation and design as on the transformations themselves.
+        </p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Transformation History</h2>
+      <p class="section-note">
+        These are the random operations applied to the pitch class sequence.
+      </p>
+      <div id="history" class="history"></div>
+    </section>
+
+    <section class="card">
+      <h2>Playback Notes (MIDI)</h2>
+      <p id="noteSequence" class="output">Nothing generated yet.</p>
+    </section>
+
+    <section class="card">
+      <h2>Final Pitch-Class Composition</h2>
+      <p id="pitchSequence" class="output">Nothing generated yet.</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
